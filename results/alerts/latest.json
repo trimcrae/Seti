@@ -46,12 +46,12 @@
    "title": "LOOM: new unexplained exceedance 428209 (2006 VC)"
   },
   {
-   "body": "`loom` has reported the same newest epoch, MJD 61359.23043, on every run since 2026-11-17T00:27:16Z \u2014 12.9 days, against a limit of 7. Source: `results/loom/screen.json` \u2192 `frontier_mjd`.\n\nObserved cadence so far: 3 advance(s), median 7.033 d, longest gap 95.434 d.\n\nThe channel is running and committing normally; what has stopped is the mirror. Every null it reports while this holds means *no new sky*, not *clean sky*, and the two are not the same result.\n\nCheck whether ALeRCE is still ingesting the LSST alert stream. If the pause turns out to be ordinary batching, raise `FRONTIER_STALL_DAYS` using the cadence recorded in `results/alerts/frontier.json` rather than by guessing again.\n\n**Cause established 2026-11-24 by `rubin-outage`: SKY_STOPPED.** Independent brokers stop on the same night (ALeRCE 2026-11-15; fink 2026-11-15), so the alert stream itself stopped and no change to the broker path recovers data that was never taken. Do not relax the threshold on this \u2014 the condition is real. See `docs/rubin-outage.md`. ZTF, the other public wide-field alert stream, is LIVE (newest night 2026-11-23 via archive), so `tocsin-altfeeds` has a current feed to lean on.",
+   "body": "`loom` has reported the same newest epoch, MJD 61359.23043, on every run since 2026-11-17T00:27:16Z \u2014 14.1 days, against a limit of 7. Source: `results/loom/screen.json` \u2192 `frontier_mjd`.\n\nObserved cadence so far: 3 advance(s), median 7.033 d, longest gap 95.434 d.\n\nThe channel is running and committing normally; what has stopped is the mirror. Every null it reports while this holds means *no new sky*, not *clean sky*, and the two are not the same result.\n\nCheck whether ALeRCE is still ingesting the LSST alert stream. If the pause turns out to be ordinary batching, raise `FRONTIER_STALL_DAYS` using the cadence recorded in `results/alerts/frontier.json` rather than by guessing again.\n\n**Cause established 2026-11-24 by `rubin-outage`: SKY_STOPPED.** Independent brokers stop on the same night (ALeRCE 2026-11-15; fink 2026-11-15), so the alert stream itself stopped and no change to the broker path recovers data that was never taken. Do not relax the threshold on this \u2014 the condition is real. See `docs/rubin-outage.md`. ZTF, the other public wide-field alert stream, is LIVE (newest night 2026-11-23 via archive), so `tocsin-altfeeds` has a current feed to lean on.",
    "channel": "loom",
    "detail": {
     "first_seen_utc": "2026-11-17T00:27:16Z",
     "frontier_mjd": 61359.230434937825,
-    "frozen_days": 12.94238597550926,
+    "frozen_days": 14.11411786349537,
     "limit_days": 7.0,
     "observed_advance_days": {
      "max_days": 95.434,
@@ -60,9 +60,97 @@
     },
     "source": "screen.json:frontier_mjd"
    },
-   "key": "loom:frontier_stalled:0",
+   "key": "loom:frontier_stalled:1",
    "severity": "health",
-   "title": "LOOM's data frontier has not advanced in 13 days"
+   "title": "LOOM's data frontier has not advanced in 14 days"
+  },
+  {
+   "body": "GitHub's scheduler did not start `tocsin-ztf.yml` at its scheduled firing of 2026-11-30T15:25:00Z (cron `25 15 * * *`, cadence 12.0 h), and it is now 11.76 h past that slot. Its last scheduled run was 2026-11-30T14:04:06Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
+   "channel": "cronwatch",
+   "detail": {
+    "cadence_hours": 12.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "25 15 * * *",
+    "expected_last_fire_utc": "2026-11-30T15:25:00Z",
+    "failed_execution": null,
+    "grace_hours": 3.0,
+    "has_dispatch": true,
+    "hours_late": 11.76,
+    "last_scheduled_run_utc": "2026-11-30T14:04:06Z",
+    "last_successful_execution_utc": "2026-11-30T14:04:06Z",
+    "latest_execution": {
+     "conclusion": "success",
+     "event": "schedule",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/46434865902",
+     "id": 46434865902,
+     "started_at_utc": "2026-11-30T14:04:06Z",
+     "status": "completed"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 12.0,
+    "missed_cron": "25 15 * * *",
+    "missed_fire_utc": "2026-11-30T15:25:00Z",
+    "missed_grace_hours": 3.0,
+    "missed_hours_late": 11.76,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 3.0,
+    "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-11-30T15:25:00Z",
+    "scheduler_incident_since_utc": "2026-11-30T15:25:00Z",
+    "silence_hours": 13.1,
+    "silent_since_utc": "2026-11-30T14:04:06Z",
+    "workflow": "tocsin-ztf.yml"
+   },
+   "key": "cron:tocsin-ztf.yml:2026-11-30T15:25:00Z",
+   "severity": "health",
+   "title": "tocsin-ztf did not fire at 2026-11-30T15:25:00Z"
+  },
+  {
+   "body": "GitHub's scheduler did not start `tocsin.yml` at its scheduled firing of 2026-11-30T14:10:00Z (cron `10 14 * * *`, cadence 24.0 h), and it is now 13.01 h past that slot. Its last scheduled run was 2026-11-29T21:39:18Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
+   "channel": "cronwatch",
+   "detail": {
+    "cadence_hours": 24.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "10 14 * * *",
+    "expected_last_fire_utc": "2026-11-30T14:10:00Z",
+    "failed_execution": null,
+    "grace_hours": 6.0,
+    "has_dispatch": true,
+    "hours_late": 13.01,
+    "last_scheduled_run_utc": "2026-11-29T21:39:18Z",
+    "last_successful_execution_utc": "2026-11-29T21:39:18Z",
+    "latest_execution": {
+     "conclusion": "success",
+     "event": "schedule",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/46313346703",
+     "id": 46313346703,
+     "started_at_utc": "2026-11-29T21:39:18Z",
+     "status": "completed"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 24.0,
+    "missed_cron": "10 14 * * *",
+    "missed_fire_utc": "2026-11-30T14:10:00Z",
+    "missed_grace_hours": 6.0,
+    "missed_hours_late": 13.01,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 4.0,
+    "scheduler_incident_key": "cron:tocsin.yml:2026-11-30T14:10:00Z",
+    "scheduler_incident_since_utc": "2026-11-30T14:10:00Z",
+    "silence_hours": 29.52,
+    "silent_since_utc": "2026-11-29T21:39:18Z",
+    "workflow": "tocsin.yml"
+   },
+   "key": "cron:tocsin.yml:2026-11-30T14:10:00Z",
+   "severity": "health",
+   "title": "tocsin did not fire at 2026-11-30T14:10:00Z"
   },
   {
    "body": "The `asassn` adapter reached its service but has no usable path to a light curve.\n\nReason recorded by the probe: no cone request was accepted (every variant and format in the matrix above), and the vendor client cannot be imported here -- so there is no path to a light curve, only to metadata\n\nA screen over this feed would run, commit and report nothing found -- which is indistinguishable from a quiet sky and is not a result. Read `results/tocsin_altfeeds/probe.json`; the request matrix there records responses and connection errors.",
@@ -78,17 +166,17 @@
    "title": "ASASSN cannot serve light curves"
   }
  ],
- "alert": false,
+ "alert": true,
  "by_severity": {
   "candidate": 0,
-  "health": 0,
+  "health": 3,
   "milestone": 0
  },
- "checked_at_utc": "2026-11-29T23:04:18Z",
+ "checked_at_utc": "2026-12-01T03:11:35Z",
  "frontier": {
   "loom": {
-   "frozen_days": 12.942,
-   "lag_days": 14.731,
+   "frozen_days": 14.114,
+   "lag_days": 15.903,
    "mjd": 61359.230434937825,
    "observed_advance_days": {
     "max_days": 95.434,
@@ -98,8 +186,8 @@
    "source": "screen.json:frontier_mjd"
   },
   "tocsin": {
-   "frozen_days": 1.056,
-   "lag_days": 1.848,
+   "frozen_days": 2.228,
+   "lag_days": 3.02,
    "mjd": 61372.11318,
    "observed_advance_days": {
     "max_days": 92.373,
@@ -109,7 +197,115 @@
    "source": "summary.json:broker_frontier_mjd"
   }
  },
- "n_active": 4,
- "n_new": 0,
- "new": []
+ "n_active": 6,
+ "n_new": 3,
+ "new": [
+  {
+   "body": "`loom` has reported the same newest epoch, MJD 61359.23043, on every run since 2026-11-17T00:27:16Z \u2014 14.1 days, against a limit of 7. Source: `results/loom/screen.json` \u2192 `frontier_mjd`.\n\nObserved cadence so far: 3 advance(s), median 7.033 d, longest gap 95.434 d.\n\nThe channel is running and committing normally; what has stopped is the mirror. Every null it reports while this holds means *no new sky*, not *clean sky*, and the two are not the same result.\n\nCheck whether ALeRCE is still ingesting the LSST alert stream. If the pause turns out to be ordinary batching, raise `FRONTIER_STALL_DAYS` using the cadence recorded in `results/alerts/frontier.json` rather than by guessing again.\n\n**Cause established 2026-11-24 by `rubin-outage`: SKY_STOPPED.** Independent brokers stop on the same night (ALeRCE 2026-11-15; fink 2026-11-15), so the alert stream itself stopped and no change to the broker path recovers data that was never taken. Do not relax the threshold on this \u2014 the condition is real. See `docs/rubin-outage.md`. ZTF, the other public wide-field alert stream, is LIVE (newest night 2026-11-23 via archive), so `tocsin-altfeeds` has a current feed to lean on.",
+   "channel": "loom",
+   "detail": {
+    "first_seen_utc": "2026-11-17T00:27:16Z",
+    "frontier_mjd": 61359.230434937825,
+    "frozen_days": 14.11411786349537,
+    "limit_days": 7.0,
+    "observed_advance_days": {
+     "max_days": 95.434,
+     "median_days": 7.033,
+     "n_advances": 3
+    },
+    "source": "screen.json:frontier_mjd"
+   },
+   "key": "loom:frontier_stalled:1",
+   "severity": "health",
+   "title": "LOOM's data frontier has not advanced in 14 days"
+  },
+  {
+   "body": "GitHub's scheduler did not start `tocsin-ztf.yml` at its scheduled firing of 2026-11-30T15:25:00Z (cron `25 15 * * *`, cadence 12.0 h), and it is now 11.76 h past that slot. Its last scheduled run was 2026-11-30T14:04:06Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
+   "channel": "cronwatch",
+   "detail": {
+    "cadence_hours": 12.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "25 15 * * *",
+    "expected_last_fire_utc": "2026-11-30T15:25:00Z",
+    "failed_execution": null,
+    "grace_hours": 3.0,
+    "has_dispatch": true,
+    "hours_late": 11.76,
+    "last_scheduled_run_utc": "2026-11-30T14:04:06Z",
+    "last_successful_execution_utc": "2026-11-30T14:04:06Z",
+    "latest_execution": {
+     "conclusion": "success",
+     "event": "schedule",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/46434865902",
+     "id": 46434865902,
+     "started_at_utc": "2026-11-30T14:04:06Z",
+     "status": "completed"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 12.0,
+    "missed_cron": "25 15 * * *",
+    "missed_fire_utc": "2026-11-30T15:25:00Z",
+    "missed_grace_hours": 3.0,
+    "missed_hours_late": 11.76,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 3.0,
+    "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-11-30T15:25:00Z",
+    "scheduler_incident_since_utc": "2026-11-30T15:25:00Z",
+    "silence_hours": 13.1,
+    "silent_since_utc": "2026-11-30T14:04:06Z",
+    "workflow": "tocsin-ztf.yml"
+   },
+   "key": "cron:tocsin-ztf.yml:2026-11-30T15:25:00Z",
+   "severity": "health",
+   "title": "tocsin-ztf did not fire at 2026-11-30T15:25:00Z"
+  },
+  {
+   "body": "GitHub's scheduler did not start `tocsin.yml` at its scheduled firing of 2026-11-30T14:10:00Z (cron `10 14 * * *`, cadence 24.0 h), and it is now 13.01 h past that slot. Its last scheduled run was 2026-11-29T21:39:18Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
+   "channel": "cronwatch",
+   "detail": {
+    "cadence_hours": 24.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "10 14 * * *",
+    "expected_last_fire_utc": "2026-11-30T14:10:00Z",
+    "failed_execution": null,
+    "grace_hours": 6.0,
+    "has_dispatch": true,
+    "hours_late": 13.01,
+    "last_scheduled_run_utc": "2026-11-29T21:39:18Z",
+    "last_successful_execution_utc": "2026-11-29T21:39:18Z",
+    "latest_execution": {
+     "conclusion": "success",
+     "event": "schedule",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/46313346703",
+     "id": 46313346703,
+     "started_at_utc": "2026-11-29T21:39:18Z",
+     "status": "completed"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 24.0,
+    "missed_cron": "10 14 * * *",
+    "missed_fire_utc": "2026-11-30T14:10:00Z",
+    "missed_grace_hours": 6.0,
+    "missed_hours_late": 13.01,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 4.0,
+    "scheduler_incident_key": "cron:tocsin.yml:2026-11-30T14:10:00Z",
+    "scheduler_incident_since_utc": "2026-11-30T14:10:00Z",
+    "silence_hours": 29.52,
+    "silent_since_utc": "2026-11-29T21:39:18Z",
+    "workflow": "tocsin.yml"
+   },
+   "key": "cron:tocsin.yml:2026-11-30T14:10:00Z",
+   "severity": "health",
+   "title": "tocsin did not fire at 2026-11-30T14:10:00Z"
+  }
+ ]
 }

@@ -55,7 +55,7 @@
     "night_mjd": 61382
    }
   ],
-  "newest_any_survey_mjd": 61382.10962562776,
+  "newest_any_survey_mjd": 61382.110092599876,
   "nightly_counts": [
    {
     "date": "2026-10-30",
@@ -280,8 +280,8 @@
    "survey_currency": {
     "data": [
      {
-      "last_max": 61382.09026619978,
-      "n": "145655593",
+      "last_max": 61382.110092599876,
+      "n": "145656502",
       "sid": "0",
       "tid": "0"
      },
@@ -303,9 +303,9 @@
   },
   "survey_currency": [
    {
-    "last_mjd": 61382.09026619978,
-    "last_utc": "2026-12-08T02:09:58Z",
-    "n": 145655593.0,
+    "last_mjd": 61382.110092599876,
+    "last_utc": "2026-12-08T02:38:32Z",
+    "n": 145656502.0,
     "sid": "0",
     "tid": "0"
    },
@@ -326,34 +326,34 @@
   ],
   "url": "https://tap.alerce.online/tap"
  },
- "checked_at_utc": "2026-12-08T02:50:55Z",
+ "checked_at_utc": "2026-12-08T03:09:19Z",
  "decision": {
   "alerce_frontier_mjd": 61382.10962562776,
   "alerce_frontier_utc": "2026-12-08T02:37:51Z",
   "brokers_ahead_days": {},
   "controls": {
    "alerce_newest_survey": {
-    "days_behind_now": 0.01,
-    "frontier_mjd": 61382.10962562776,
-    "frontier_utc": "2026-12-08T02:37:51Z"
+    "days_behind_now": 0.02,
+    "frontier_mjd": 61382.110092599876,
+    "frontier_utc": "2026-12-08T02:38:32Z"
    },
    "ztf_alerce_ztf": {
-    "days_behind_now": 0.03,
-    "frontier_mjd": 61382.09026619978,
-    "frontier_utc": "2026-12-08T02:09:58Z"
+    "days_behind_now": 0.02,
+    "frontier_mjd": 61382.11578699993,
+    "frontier_utc": "2026-12-08T02:46:43Z"
    },
    "ztf_antares": {
-    "days_behind_now": 0.01,
-    "frontier_mjd": 61382.10962562776,
-    "frontier_utc": "2026-12-08T02:37:51Z"
+    "days_behind_now": 0.02,
+    "frontier_mjd": 61382.11578699993,
+    "frontier_utc": "2026-12-08T02:46:43Z"
    },
    "ztf_archive": {
-    "days_behind_now": 0.62,
+    "days_behind_now": 0.63,
     "frontier_mjd": 61381.5,
     "frontier_utc": "2026-12-07T12:00:00Z"
    }
   },
-  "lag_days": 0.01,
+  "lag_days": 0.02,
   "live_controls": [
    "alerce_newest_survey",
    "ztf_archive",
@@ -370,17 +370,17 @@
   "why": "Every broker reached stops on the same night. The alert stream itself stopped, so the channels' nulls mean 'no new sky', and no change to the broker path recovers data that was never taken. Corroborated: alerce_newest_survey, ztf_archive, ztf_alerce_ztf, ztf_antares are current on non-LSST data, so the brokers themselves are alive and simply have no LSST alerts to serve.",
   "ztf": {
    "by_source": {
-    "alerce_ztf": 61382.09026619978,
-    "antares": 61382.10962562776,
+    "alerce_ztf": 61382.11578699993,
+    "antares": 61382.11578699993,
     "archive": 61381.5,
     "lasair_ztf": null
    },
-   "days_behind_now": 0.01,
-   "newest_mjd": 61382.10962562776,
-   "newest_source": "antares",
-   "newest_utc": "2026-12-08T02:37:51Z",
+   "days_behind_now": 0.02,
+   "newest_mjd": 61382.11578699993,
+   "newest_source": "alerce_ztf",
+   "newest_utc": "2026-12-08T02:46:43Z",
    "status": "LIVE",
-   "why": "ZTF is LIVE: antares holds an epoch 0.01 d old and the archive ZTF publishes itself agrees."
+   "why": "ZTF is LIVE: alerce_ztf holds an epoch 0.02 d old and the archive ZTF publishes itself agrees."
   }
  },
  "fink": {
@@ -447,7 +447,7 @@
     "url": "https://api.lsst.fink-portal.org/api/v1/statistics"
    },
    "ztf_statistics": {
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.fink-portal.org', port=443): Max retries exceeded with url: /api/v1/statistics (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.fink-portal.org', port=443) at 0x750d4d7997d0>, 'Connection to api.fink-portal.org timed out. (connect timeout=120.0)'))",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.fink-portal.org', port=443): Max retries exceeded with url: /api/v1/statistics (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.fink-portal.org', port=443) at 0x70da04343990>, 'Connection to api.fink-portal.org timed out. (connect timeout=120.0)'))",
     "method": "POST",
     "url": "https://api.fink-portal.org/api/v1/statistics"
    }
@@ -519,18 +519,18 @@
   "skipped": "no LASAIR_TOKEN in the environment",
   "url": "https://api.lasair.lsst.ac.uk/api"
  },
- "now_mjd": 61382.1187,
+ "now_mjd": 61382.13147,
  "ztf": {
   "sources": {
    "alerce_ztf": {
-    "frontier_mjd": 61382.09026619978,
-    "json_head": "{\"total\": null, \"page\": null, \"next\": null, \"has_next\": false, \"prev\": null, \"has_prev\": false, \"items\": [{\"oid\": \"ZTF18abnyhbf\", \"ndethist\": \"109\", \"ncovhist\": 2410, \"mjdstarthist\": 58319.39719909988, \"mjdendhist\": 61382.09026619978, \"corrected\": true, \"stellar\": false, \"ndet\": 131, \"g_r_max\": null, \"g_r_max_corr\": null, \"g_r_mean\": null, \"g_r_mean_corr\": null, \"firstmjd\": 58349.36065969989, \"lastmjd\": 61382.09026619978, \"deltajd\": 3032.7296064998955, \"meanra\": 331.04066532517817, \"meandec\": 4.949352121374046, \"sigmara\": 0.00570033089663653, \"sigmadec\": 0.005679076159989467, \"class\": null, \"c",
+    "frontier_mjd": 61382.11578699993,
+    "json_head": "{\"total\": null, \"page\": null, \"next\": null, \"has_next\": false, \"prev\": null, \"has_prev\": false, \"items\": [{\"oid\": \"ZTF26acknpms\", \"ndethist\": \"1\", \"ncovhist\": 2561, \"mjdstarthist\": 61382.11578699993, \"mjdendhist\": 61382.11578699993, \"corrected\": false, \"stellar\": false, \"ndet\": 1, \"g_r_max\": null, \"g_r_max_corr\": null, \"g_r_mean\": null, \"g_r_mean_corr\": null, \"firstmjd\": 61382.11578699993, \"lastmjd\": 61382.11578699993, \"deltajd\": 0.0, \"meanra\": 354.9896869, \"meandec\": 3.2071379, \"sigmara\": null, \"sigmadec\": null, \"class\": null, \"classifier\": null, \"probability\": null, \"step_id_corr\": \"0.0.0\"}]",
     "status": 200,
     "url": "https://api.alerce.online/ztf/v1/objects"
    },
    "antares": {
-    "frontier_mjd": 61382.10962562776,
-    "json_head": "{\"data\": [{\"type\": \"locus_listing\", \"attributes\": {\"ra\": 7.360472760166725, \"tags\": [\"extragalactic\", \"lsst_scimma_quality_transient\", \"lantern_xgboost_t2.0.7_c0.95\", \"in_LSSTDDF\", \"lc_feature_extractor\"], \"properties\": {\"num_alerts\": 64, \"num_mag_values\": 64, \"brightest_alert_id\": \"lsst:170587117285539877\", \"brightest_alert_magnitude\": 19.7714752840362, \"brightest_alert_observation_time\": 61217.42049113812, \"newest_alert_id\": \"lsst:171312723363102735\", \"newest_alert_magnitude\": 20.17725767168164, \"newest_alert_observation_time\": 61382.10962562776, \"oldest_alert_id\": \"lsst:313708285552230448\",",
+    "frontier_mjd": 61382.11578699993,
+    "json_head": "{\"data\": [{\"type\": \"locus_listing\", \"id\": \"ANT2020armzm\", \"attributes\": {\"ra\": 355.78010068455876, \"dec\": 7.108398998074762, \"properties\": {\"ztf_object_id\": \"ZTF19abuplpv\", \"num_alerts\": 1138, \"num_mag_values\": 861, \"newest_alert_id\": \"ztf_candidate:3628115786315015011\", \"brightest_alert_id\": \"ztf_candidate:3597240326315015013\", \"ztf_ssnamenr\": \"null\", \"oldest_alert_id\": \"ztf_candidate:1266469596315015005\", \"oldest_alert_magnitude\": 20.034690856933594, \"oldest_alert_observation_time\": 59020.46959490003, \"newest_alert_magnitude\": 18.82776641845703, \"newest_alert_observation_time\": 61382.1157869",
     "status": 200,
     "url": "https://api.antares.noirlab.edu/v1/loci"
    },
@@ -603,17 +603,17 @@
   },
   "status": {
    "by_source": {
-    "alerce_ztf": 61382.09026619978,
-    "antares": 61382.10962562776,
+    "alerce_ztf": 61382.11578699993,
+    "antares": 61382.11578699993,
     "archive": 61381.5,
     "lasair_ztf": null
    },
-   "days_behind_now": 0.01,
-   "newest_mjd": 61382.10962562776,
-   "newest_source": "antares",
-   "newest_utc": "2026-12-08T02:37:51Z",
+   "days_behind_now": 0.02,
+   "newest_mjd": 61382.11578699993,
+   "newest_source": "alerce_ztf",
+   "newest_utc": "2026-12-08T02:46:43Z",
    "status": "LIVE",
-   "why": "ZTF is LIVE: antares holds an epoch 0.01 d old and the archive ZTF publishes itself agrees."
+   "why": "ZTF is LIVE: alerce_ztf holds an epoch 0.02 d old and the archive ZTF publishes itself agrees."
   }
  }
 }

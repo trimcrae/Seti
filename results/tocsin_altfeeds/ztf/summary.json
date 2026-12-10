@@ -2,24 +2,24 @@
  "auth_env": null,
  "counts": {
   "alerts_in": 0,
-  "epochs_total": 152,
+  "epochs_total": 374,
   "events_kept_after_native_tests": 0,
-  "lightcurves": 1,
-  "star_nights_observed": 117,
+  "lightcurves": 2,
+  "star_nights_observed": 334,
   "star_nights_two_band": 0,
-  "target_nights_screened": 117,
-  "targets_usable": 1,
+  "target_nights_screened": 334,
+  "targets_usable": 2,
   "two_band_night_fraction": 0.0
  },
  "denominator": "detection_dominated_lower_bound",
  "forced_coverage_fraction": 0.0,
  "ledger": {
   "alerts_seen": 220,
-  "cumulative_target_visits": 10510,
-  "ensemble_rate_per_target_visit": 0.0013320647002854425,
+  "cumulative_target_visits": 10844,
+  "ensemble_rate_per_target_visit": 0.0012910365178900774,
   "events_kept": 14,
   "fdr_threshold": null,
-  "nights": 1868,
+  "nights": 1869,
   "targets_with_events": 10,
   "tier_counts": {
    "alarm": 0,
@@ -34,14 +34,18 @@
  "notes": [
   "26466 targets are outside ztf's usable magnitude range in every native band (saturated or below the per-epoch limit) and are not requested at all",
   "ztf archive frontier probe returned nothing; the recorded frontier is unchanged and no refresh is planned past it",
-  "70 walked targets are current to within 7 d of the request frontier (MJD 60969.48) and were not re-requested",
+  "71 walked targets are current to within 7 d of the request frontier (MJD 60969.48) and were not re-requested",
   "1 targets were unusable on their last full walk and are not due a re-walk yet",
-  "fetch budget clipped from 5400s to 4120s by the job deadline (ALTFEEDS_JOB_DEADLINE_UNIX), keeping 900s in reserve for screen+ledger+commit",
+  "fetch budget clipped from 5400s to 3445s by the job deadline (ALTFEEDS_JOB_DEADLINE_UNIX), keeping 900s in reserve for screen+ledger+commit",
   "archive frontier probe: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
   "4101968375059565568: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
   "3093380483331664896: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "time budget of 4119.61s exhausted after 74 of 200 targets; the slice is short and this record says so rather than the ledger implying a full walk",
-  "ztf: 558 requests over 200 targets (0 refresh, 200 full), 1 light curves",
+  "1159745146784043264: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "3832057786716848512: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "3343573598320013440: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "2888823075195849728: budget exhausted mid-target; its partial segments are discarded rather than folded into a gappy light curve",
+  "time budget of 3445.09s exhausted after 82 of 200 targets; the slice is short and this record says so rather than the ledger implying a full walk",
+  "ztf: 582 requests over 200 targets (0 refresh, 200 full), 2 light curves",
   "ztf serves detections only: an absent epoch is 'not observed' OR 'below the limit' and this module cannot separate them, so every rate over this denominator is a LOWER BOUND"
  ],
  "reachability": {
@@ -221,7 +225,7 @@
   "survey": "ztf",
   "verdict": "OK"
  },
- "run_at_utc": "2026-12-06T03:08:40Z",
+ "run_at_utc": "2026-12-10T10:41:23Z",
  "signature_transfer": {
   "achromaticity": "available only when both filters fall on the same night; the fraction is measured per run as two_band_night_fraction",
   "astrometric_offset": "UNAVAILABLE: photometry is forced at the requested position, so the separation is zero by construction",
@@ -241,10 +245,10 @@
  "verdict": "OK",
  "walk": {
   "archive_frontier_mjd": 60969.4806829,
-  "n_usable": 71,
-  "n_walked": 72,
+  "n_usable": 73,
+  "n_walked": 74,
   "this_run": {
-   "full": 1
+   "full": 2
   }
  }
 }

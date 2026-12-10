@@ -1,50 +1,60 @@
 {
  "auth_env": "ATLAS_TOKEN",
  "counts": {
-  "alerts_in": 3126,
-  "associated": 1421,
-  "epochs_total": 10858,
-  "events_kept": 689,
-  "events_kept_after_native_tests": 677,
-  "lightcurves": 3,
-  "positionally_matched": 1421,
-  "quality_passed": 1421,
-  "rejected_bad_pixels": 142,
-  "rejected_chromatic_native_nondetection": 12,
-  "star_nights_observed": 2432,
-  "star_nights_two_band": 27,
-  "structurally_valid": 1563,
-  "target_nights_screened": 2432,
-  "targets_usable": 3,
-  "two_band_night_fraction": 0.0111
+  "alerts_in": 12198,
+  "associated": 5038,
+  "epochs_total": 34659,
+  "events_kept": 2624,
+  "events_kept_after_native_tests": 2587,
+  "lightcurves": 37,
+  "positionally_matched": 5038,
+  "quality_passed": 5055,
+  "rejected_bad_pixels": 1042,
+  "rejected_chromatic_native_nondetection": 37,
+  "rejected_trailed": 2,
+  "star_nights_observed": 8057,
+  "star_nights_two_band": 74,
+  "structurally_valid": 6099,
+  "target_nights_screened": 8057,
+  "targets_unusable": 8,
+  "targets_usable": 29,
+  "two_band_night_fraction": 0.00918
  },
  "denominator": "forced_photometry_exact",
  "forced_coverage_fraction": 1.0,
  "ledger": {
-  "alerts_seen": 78314,
-  "cumulative_target_visits": 60417,
-  "ensemble_rate_per_target_visit": 0.2554247976562888,
-  "events_kept": 15432,
+  "alerts_seen": 90512,
+  "cumulative_target_visits": 68474,
+  "ensemble_rate_per_target_visit": 0.26315097701317286,
+  "events_kept": 18019,
   "fdr_threshold": null,
-  "nights": 3574,
-  "targets_with_events": 69,
+  "nights": 3580,
+  "targets_with_events": 77,
   "tier_counts": {
    "alarm": 0,
    "candidate": 0,
    "interest": 17,
-   "none": 45,
-   "watch": 7
+   "none": 52,
+   "watch": 8
   },
   "version": 2
  },
  "n_targets_total": 139706,
  "notes": [
   "29784 targets are outside atlas's usable magnitude range in every native band (saturated or below the per-epoch limit) and are not requested at all",
-  "55 walked targets are current to within 7 d of the request frontier (MJD 61377.03) and were not re-requested",
+  "25 walked targets are current to within 7 d of the request frontier (MJD 61381.33) and were not re-requested",
   "63 targets were unusable on their last full walk and are not due a re-walk yet",
-  "stopped starting targets with 2054s left: the median target has taken 5554s and would not finish",
-  "atlas scheduler: concurrency 2, 10 tasks submitted, 10 finished, 4.2 tasks/h, 3 targets completed, 0 abandoned; server runtime median 322s, achieved parallelism 1.62",
-  "atlas: walked 3 of 200 targets (0 refresh, 200 full), 3 light curves"
+  "6087806599500156800: task diff[0] failed: ATLAS task failed: No data returned",
+  "6729187672268648832: task diff[0] failed: ATLAS task failed: No data returned",
+  "5949102035125350400: task diff[0] failed: ATLAS task failed: No data returned",
+  "4077007090305057792: task diff[0] failed: ATLAS task failed: No data returned",
+  "4936830165315867008: task diff[0] failed: ATLAS task failed: No data returned",
+  "3517841140438425600: walk deadline reached with 1 of 3 tasks unfinished; discarded rather than folded into a gappy light curve",
+  "5139838838307254144: walk deadline reached with 3 of 4 tasks unfinished; discarded rather than folded into a gappy light curve",
+  "189 planned targets were never started (walk deadline)",
+  "atlas scheduler: concurrency 2, 67 tasks submitted, 60 finished, 24.0 tasks/h, 37 targets completed, 2 abandoned; server runtime median 114s, achieved parallelism 1.55",
+  "fetch budget of 9000s exhausted after 42 of 233 targets; this slice is SHORT and the ledger's denominator counts only what was walked",
+  "atlas: walked 42 of 233 targets (33 refresh, 200 full), 37 light curves"
  ],
  "reachability": {
   "assumption": "background_limited_noise",
@@ -168,7 +178,7 @@
   "survey": "atlas",
   "verdict": "OK"
  },
- "run_at_utc": "2026-12-06T00:37:14Z",
+ "run_at_utc": "2026-12-10T07:59:02Z",
  "signature_transfer": {
   "achromaticity": "available only when both filters fall on the same night; the fraction is measured per run as two_band_night_fraction",
   "astrometric_offset": "UNAVAILABLE: photometry is forced at the requested position, so the separation is zero by construction",
@@ -188,10 +198,11 @@
  "verdict": "OK",
  "walk": {
   "archive_frontier_mjd": null,
-  "n_usable": 58,
-  "n_walked": 121,
+  "n_usable": 62,
+  "n_walked": 130,
   "this_run": {
-   "full": 3
+   "full": 8,
+   "refresh": 29
   }
  }
 }

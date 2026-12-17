@@ -1,39 +1,39 @@
 {
  "auth_env": null,
  "counts": {
-  "alerts_in": 44,
-  "associated": 13,
-  "epochs_total": 9651,
-  "events_kept": 12,
-  "events_kept_after_native_tests": 12,
-  "lightcurves": 34,
-  "positionally_matched": 13,
-  "quality_passed": 14,
-  "rejected_bad_pixels": 8,
+  "alerts_in": 364,
+  "associated": 68,
+  "epochs_total": 5096,
+  "events_kept": 64,
+  "events_kept_after_native_tests": 64,
+  "lightcurves": 13,
+  "positionally_matched": 68,
+  "quality_passed": 68,
+  "rejected_bad_pixels": 114,
   "rejected_chromatic_native_nondetection": 0,
-  "star_nights_observed": 8249,
+  "star_nights_observed": 3818,
   "star_nights_two_band": 0,
-  "structurally_valid": 22,
-  "target_nights_screened": 8249,
-  "targets_usable": 34,
+  "structurally_valid": 182,
+  "target_nights_screened": 3818,
+  "targets_usable": 13,
   "two_band_night_fraction": 0.0
  },
  "denominator": "detection_dominated_lower_bound",
  "forced_coverage_fraction": 0.0,
  "ledger": {
-  "alerts_seen": 264,
-  "cumulative_target_visits": 19093,
-  "ensemble_rate_per_target_visit": 0.001361755617241921,
-  "events_kept": 26,
+  "alerts_seen": 628,
+  "cumulative_target_visits": 22911,
+  "ensemble_rate_per_target_visit": 0.0039282440748985206,
+  "events_kept": 90,
   "fdr_threshold": null,
-  "nights": 1954,
-  "targets_with_events": 20,
+  "nights": 1957,
+  "targets_with_events": 25,
   "tier_counts": {
    "alarm": 0,
    "candidate": 0,
-   "interest": 5,
+   "interest": 7,
    "none": 0,
-   "watch": 15
+   "watch": 18
   },
   "version": 2
  },
@@ -41,18 +41,19 @@
  "notes": [
   "26466 targets are outside ztf's usable magnitude range in every native band (saturated or below the per-epoch limit) and are not requested at all",
   "ztf archive frontier probe returned nothing; the recorded frontier is unchanged and no refresh is planned past it",
-  "73 walked targets are current to within 7 d of the request frontier (MJD 60969.48) and were not re-requested",
+  "107 walked targets are current to within 7 d of the request frontier (MJD 60969.48) and were not re-requested",
   "1 targets were unusable on their last full walk and are not due a re-walk yet",
-  "fetch budget clipped from 5400s to 3489s by the job deadline (ALTFEEDS_JOB_DEADLINE_UNIX), keeping 900s in reserve for screen+ledger+commit",
+  "fetch budget clipped from 5400s to 3274s by the job deadline (ALTFEEDS_JOB_DEADLINE_UNIX), keeping 900s in reserve for screen+ledger+commit",
   "archive frontier probe: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "4101968375059565568: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "3343573598320013440: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "3239548631415741440: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
   "4376455233769489536: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "5176144780975494144: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "3102997052549615488: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
-  "time budget of 3489.44s exhausted after 158 of 200 targets; the slice is short and this record says so rather than the ledger implying a full walk",
-  "ztf: 985 requests over 200 targets (0 refresh, 200 full), 34 light curves",
+  "6904064446906104832: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "4130485171153338624: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "3246111685041481344: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "5616858075378013440: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "42793752764180736: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "5093218647640381696: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Read timed out. (read timeout=60.0)",
+  "time budget of 3273.55s exhausted after 154 of 200 targets; the slice is short and this record says so rather than the ledger implying a full walk",
+  "ztf: 996 requests over 200 targets (0 refresh, 200 full), 13 light curves",
   "ztf serves detections only: an absent epoch is 'not observed' OR 'below the limit' and this module cannot separate them, so every rate over this denominator is a LOWER BOUND"
  ],
  "reachability": {
@@ -232,7 +233,7 @@
   "survey": "ztf",
   "verdict": "OK"
  },
- "run_at_utc": "2026-12-13T10:30:03Z",
+ "run_at_utc": "2026-12-17T03:25:43Z",
  "signature_transfer": {
   "achromaticity": "available only when both filters fall on the same night; the fraction is measured per run as two_band_night_fraction",
   "astrometric_offset": "UNAVAILABLE: photometry is forced at the requested position, so the separation is zero by construction",
@@ -252,10 +253,10 @@
  "verdict": "OK",
  "walk": {
   "archive_frontier_mjd": 60969.4806829,
-  "n_usable": 107,
-  "n_walked": 108,
+  "n_usable": 120,
+  "n_walked": 121,
   "this_run": {
-   "full": 34
+   "full": 13
   }
  }
 }

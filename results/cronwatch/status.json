@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-19T05:03:48Z",
+ "checked_at_utc": "2026-12-19T05:43:19Z",
  "gate": {
   "branch": "main",
   "conclusion": "success",
@@ -12,7 +12,7 @@
   "workflow": "ci.yml"
  },
  "n_dispatched": 0,
- "n_overdue": 0,
+ "n_overdue": 1,
  "n_unknown": 0,
  "n_workflows": 13,
  "ref": "main",
@@ -50,10 +50,11 @@
    "crons": [
     "17 * * * *"
    ],
-   "expected_last_fire_utc": "2026-12-19T04:17:00Z",
+   "expected_last_fire_utc": "2026-12-19T05:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
-   "hours_late": null,
+   "hours_late": 0.44,
+   "hours_since_last_run": 3.57,
    "last_scheduled_run_utc": "2026-12-19T02:09:17Z",
    "last_successful_execution_utc": "2026-12-19T02:09:17Z",
    "latest_execution": {
@@ -65,10 +66,23 @@
     "started_at_utc": "2026-12-19T02:09:17Z",
     "status": "completed"
    },
+   "missed_by": "silence",
+   "missed_cadence_hours": 1.0,
+   "missed_cron": "17 * * * *",
+   "missed_fire_utc": "2026-12-19T03:17:00Z",
+   "missed_grace_hours": 2.0,
+   "missed_hours_late": 2.44,
    "name": "ci",
-   "overdue": false,
+   "note": "ci has not run on its schedule for 3.57 h (measured from its last run). Its firing at 2026-12-19T03:17:00Z (cron '17 * * * *') is past its own grace of 2.00 h. The fresh slot at 2026-12-19T05:17:00Z cannot erase that miss.",
+   "overdue": true,
+   "recovery_age_hours": null,
+   "recovery_status": "UNRESOLVED",
    "recovery_wait_hours": 7.0,
-   "status": "WITHIN_GRACE",
+   "scheduler_incident_key": "cron:ci.yml:silent-since:2026-12-19T02:09:17Z",
+   "scheduler_incident_since_utc": "2026-12-19T03:17:00Z",
+   "silence_hours": 3.57,
+   "silent_since_utc": "2026-12-19T02:09:17Z",
+   "status": "MISSED",
    "workflow": "ci.yml"
   },
   {
@@ -81,15 +95,15 @@
    "grace_hours": 2.0,
    "has_dispatch": true,
    "hours_late": null,
-   "last_scheduled_run_utc": "2026-12-18T22:25:22Z",
-   "last_successful_execution_utc": "2026-12-18T22:25:22Z",
+   "last_scheduled_run_utc": "2026-12-19T05:42:34Z",
+   "last_successful_execution_utc": "2026-12-19T05:03:13Z",
    "latest_execution": {
     "conclusion": null,
-    "event": "workflow_dispatch",
+    "event": "schedule",
     "head_branch": "main",
-    "html_url": "https://github.com/trimcrae/Seti/actions/runs/50446649865",
-    "id": 50446649865,
-    "started_at_utc": "2026-12-19T05:03:13Z",
+    "html_url": "https://github.com/trimcrae/Seti/actions/runs/50450294362",
+    "id": 50450294362,
+    "started_at_utc": "2026-12-19T05:42:34Z",
     "status": "in_progress"
    },
    "name": "cronwatch",
@@ -313,7 +327,7 @@
    "crons": [
     "17 * * * *"
    ],
-   "expected_last_fire_utc": "2026-12-19T04:17:00Z",
+   "expected_last_fire_utc": "2026-12-19T05:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
    "hours_late": null,
@@ -331,7 +345,7 @@
    "name": "watchdog",
    "overdue": false,
    "recovery_wait_hours": 2.0,
-   "status": "OK",
+   "status": "WITHIN_GRACE",
    "workflow": "watchdog.yml"
   }
  ]

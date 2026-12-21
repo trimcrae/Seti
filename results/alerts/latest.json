@@ -78,6 +78,50 @@
    "title": "LOOM: new unexplained exceedance 428209 (2006 VC)"
   },
   {
+   "body": "GitHub's scheduler did not start `tocsin-ztf.yml` at its scheduled firing of 2026-12-21T15:25:00Z (cron `25 15 * * *`, cadence 12.0 h), and it is now 7.19 h past that slot. Its last scheduled run was 2026-12-21T10:56:54Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
+   "channel": "cronwatch",
+   "detail": {
+    "cadence_hours": 12.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "25 15 * * *",
+    "expected_last_fire_utc": "2026-12-21T15:25:00Z",
+    "failed_execution": null,
+    "grace_hours": 3.0,
+    "has_dispatch": true,
+    "hours_late": 7.19,
+    "last_scheduled_run_utc": "2026-12-21T10:56:54Z",
+    "last_successful_execution_utc": "2026-12-21T10:56:54Z",
+    "latest_execution": {
+     "conclusion": null,
+     "event": "workflow_dispatch",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/50915995639",
+     "id": 50915995639,
+     "started_at_utc": "2026-12-21T22:35:50Z",
+     "status": "in_progress"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 12.0,
+    "missed_cron": "25 15 * * *",
+    "missed_fire_utc": "2026-12-21T15:25:00Z",
+    "missed_grace_hours": 3.0,
+    "missed_hours_late": 7.19,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 3.0,
+    "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
+    "scheduler_incident_since_utc": "2026-12-21T15:25:00Z",
+    "silence_hours": 11.66,
+    "silent_since_utc": "2026-12-21T10:56:54Z",
+    "workflow": "tocsin-ztf.yml"
+   },
+   "key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
+   "severity": "health",
+   "title": "tocsin-ztf did not fire at 2026-12-21T15:25:00Z"
+  },
+  {
    "body": "The `asassn` adapter reached its service but has no usable path to a light curve.\n\nReason recorded by the probe: no cone request was accepted (every variant and format in the matrix above), and the vendor client cannot be imported here -- so there is no path to a light curve, only to metadata\n\nA screen over this feed would run, commit and report nothing found -- which is indistinguishable from a quiet sky and is not a result. Read `results/tocsin_altfeeds/probe.json`; the request matrix there records responses and connection errors.",
    "channel": "tocsin_altfeeds",
    "detail": {
@@ -89,22 +133,6 @@
    "key": "tocsin_altfeeds:feed_unusable:asassn:a64bf78e",
    "severity": "health",
    "title": "ASASSN cannot serve light curves"
-  },
-  {
-   "body": "The newest `ci.yml` run on `main` concluded **failure** at commit `a84e1ea7faaa`.\n\nhttps://github.com/trimcrae/Seti/actions/runs/50829158952\n\nNothing retries this on purpose -- a failing test suite is a result, not a flake -- but nothing was reading it either until now: CI sat red on `main` from 2026-07-31 to 2026-08-22 over a single lint error. Every screen in this repository rests on these tests.",
-   "channel": "cronwatch",
-   "detail": {
-    "branch": "main",
-    "conclusion": "failure",
-    "head_sha": "a84e1ea7faaaa1bdc62f6307a64f712012289b27",
-    "run_id": 50829158952,
-    "run_started_at": "2026-12-21T15:03:22Z",
-    "run_url": "https://github.com/trimcrae/Seti/actions/runs/50829158952",
-    "workflow": "ci.yml"
-   },
-   "key": "gate:red:a84e1ea7faaa",
-   "severity": "health",
-   "title": "CI is failure on main"
   }
  ],
  "alert": true,
@@ -113,11 +141,11 @@
   "health": 1,
   "milestone": 0
  },
- "checked_at_utc": "2026-12-21T22:06:30Z",
+ "checked_at_utc": "2026-12-21T23:30:59Z",
  "frontier": {
   "loom": {
-   "frozen_days": 6.351,
-   "lag_days": 6.62,
+   "frozen_days": 6.409,
+   "lag_days": 6.679,
    "mjd": 61389.30107645248,
    "observed_advance_days": {
     "max_days": 95.434,
@@ -127,8 +155,8 @@
    "source": "screen.json:frontier_mjd"
   },
   "tocsin": {
-   "frozen_days": 0.0,
-   "lag_days": 0.562,
+   "frozen_days": 0.059,
+   "lag_days": 0.621,
    "mjd": 61395.35922,
    "observed_advance_days": {
     "max_days": 92.373,
@@ -142,20 +170,48 @@
  "n_new": 1,
  "new": [
   {
-   "body": "The newest `ci.yml` run on `main` concluded **failure** at commit `a84e1ea7faaa`.\n\nhttps://github.com/trimcrae/Seti/actions/runs/50829158952\n\nNothing retries this on purpose -- a failing test suite is a result, not a flake -- but nothing was reading it either until now: CI sat red on `main` from 2026-07-31 to 2026-08-22 over a single lint error. Every screen in this repository rests on these tests.",
+   "body": "GitHub's scheduler did not start `tocsin-ztf.yml` at its scheduled firing of 2026-12-21T15:25:00Z (cron `25 15 * * *`, cadence 12.0 h), and it is now 7.19 h past that slot. Its last scheduled run was 2026-12-21T10:56:54Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
    "channel": "cronwatch",
    "detail": {
-    "branch": "main",
-    "conclusion": "failure",
-    "head_sha": "a84e1ea7faaaa1bdc62f6307a64f712012289b27",
-    "run_id": 50829158952,
-    "run_started_at": "2026-12-21T15:03:22Z",
-    "run_url": "https://github.com/trimcrae/Seti/actions/runs/50829158952",
-    "workflow": "ci.yml"
+    "cadence_hours": 12.0,
+    "catchup_dispatched_utc": null,
+    "catchup_error": null,
+    "cron_matched": "25 15 * * *",
+    "expected_last_fire_utc": "2026-12-21T15:25:00Z",
+    "failed_execution": null,
+    "grace_hours": 3.0,
+    "has_dispatch": true,
+    "hours_late": 7.19,
+    "last_scheduled_run_utc": "2026-12-21T10:56:54Z",
+    "last_successful_execution_utc": "2026-12-21T10:56:54Z",
+    "latest_execution": {
+     "conclusion": null,
+     "event": "workflow_dispatch",
+     "head_branch": "main",
+     "html_url": "https://github.com/trimcrae/Seti/actions/runs/50915995639",
+     "id": 50915995639,
+     "started_at_utc": "2026-12-21T22:35:50Z",
+     "status": "in_progress"
+    },
+    "missed_by": "grace",
+    "missed_cadence_hours": 12.0,
+    "missed_cron": "25 15 * * *",
+    "missed_fire_utc": "2026-12-21T15:25:00Z",
+    "missed_grace_hours": 3.0,
+    "missed_hours_late": 7.19,
+    "recovery_age_hours": null,
+    "recovery_error": null,
+    "recovery_status": "UNRESOLVED",
+    "recovery_wait_hours": 3.0,
+    "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
+    "scheduler_incident_since_utc": "2026-12-21T15:25:00Z",
+    "silence_hours": 11.66,
+    "silent_since_utc": "2026-12-21T10:56:54Z",
+    "workflow": "tocsin-ztf.yml"
    },
-   "key": "gate:red:a84e1ea7faaa",
+   "key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
    "severity": "health",
-   "title": "CI is failure on main"
+   "title": "tocsin-ztf did not fire at 2026-12-21T15:25:00Z"
   }
  ]
 }

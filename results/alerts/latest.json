@@ -1,17 +1,17 @@
 {
  "active": [
   {
-   "body": "The nightly Rubin stellar screen has 2 target(s) at tier `candidate`: repeated achromatic events at a catalogued position, surviving the flare, dipole, mover and glint cuts and the trial-corrected cross-night test.\n\nRead `results/tocsin/assessment.json` and `watchlist.csv`.\n\nBefore believing it: check whether the targets share a sky bin (a deep-drilling field raised the local rate 4-75x and produced two false candidates before), and whether any is a catalogued variable.",
+   "body": "The nightly Rubin stellar screen has 3 target(s) at tier `candidate`: repeated achromatic events at a catalogued position, surviving the flare, dipole, mover and glint cuts and the trial-corrected cross-night test.\n\nRead `results/tocsin/assessment.json` and `watchlist.csv`.\n\nBefore believing it: check whether the targets share a sky bin (a deep-drilling field raised the local rate 4-75x and produced two false candidates before), and whether any is a catalogued variable.",
    "channel": "tocsin",
    "detail": {
-    "n_candidate": 2,
+    "n_candidate": 3,
     "targets": [
-     "2"
+     "3"
     ]
    },
-   "key": "tocsin:candidates:da4b9237bacc",
+   "key": "tocsin:candidates:77de68daecd8",
    "severity": "candidate",
-   "title": "TOCSIN promoted 2 target(s) to candidate"
+   "title": "TOCSIN promoted 3 target(s) to candidate"
   },
   {
    "body": "`(2010 LU108)` exceeds the radiation momentum ceiling (eps = 2.72) with a reliable orbit solution and is not in the channel's explained set.\n\nA2 = 5.6e-13 au/day^2, S/N 9.8, arc 6012.0 d, diameter 825 m (measured).\n\nNext step is `loom-litcheck --name \"(2010 LU108)\"`: the dark-comet population is incomplete and most exceedances resolve to it.",
@@ -78,50 +78,6 @@
    "title": "LOOM: new unexplained exceedance 428209 (2006 VC)"
   },
   {
-   "body": "GitHub's scheduler did not start `tocsin-ztf.yml` at its scheduled firing of 2026-12-21T15:25:00Z (cron `25 15 * * *`, cadence 12.0 h), and it is now 7.19 h past that slot. Its last scheduled run was 2026-12-21T10:56:54Z.\n\nAutomatic recovery has not established a successful execution. This is one unresolved incident; later missed slots will not generate another notification.\n\nNO catch-up was dispatched (the dispatch was not attempted).\n\nScheduled runs on GitHub are best effort and are dropped under load. A dropped firing leaves no failed run for the watchdog to retry and no stale result until the staleness window expires days later, which is why it is watched separately.",
-   "channel": "cronwatch",
-   "detail": {
-    "cadence_hours": 12.0,
-    "catchup_dispatched_utc": null,
-    "catchup_error": null,
-    "cron_matched": "25 15 * * *",
-    "expected_last_fire_utc": "2026-12-21T15:25:00Z",
-    "failed_execution": null,
-    "grace_hours": 3.0,
-    "has_dispatch": true,
-    "hours_late": 7.19,
-    "last_scheduled_run_utc": "2026-12-21T10:56:54Z",
-    "last_successful_execution_utc": "2026-12-21T10:56:54Z",
-    "latest_execution": {
-     "conclusion": null,
-     "event": "workflow_dispatch",
-     "head_branch": "main",
-     "html_url": "https://github.com/trimcrae/Seti/actions/runs/50915995639",
-     "id": 50915995639,
-     "started_at_utc": "2026-12-21T22:35:50Z",
-     "status": "in_progress"
-    },
-    "missed_by": "grace",
-    "missed_cadence_hours": 12.0,
-    "missed_cron": "25 15 * * *",
-    "missed_fire_utc": "2026-12-21T15:25:00Z",
-    "missed_grace_hours": 3.0,
-    "missed_hours_late": 7.19,
-    "recovery_age_hours": null,
-    "recovery_error": null,
-    "recovery_status": "UNRESOLVED",
-    "recovery_wait_hours": 3.0,
-    "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
-    "scheduler_incident_since_utc": "2026-12-21T15:25:00Z",
-    "silence_hours": 11.66,
-    "silent_since_utc": "2026-12-21T10:56:54Z",
-    "workflow": "tocsin-ztf.yml"
-   },
-   "key": "cron:tocsin-ztf.yml:2026-12-21T15:25:00Z",
-   "severity": "health",
-   "title": "tocsin-ztf did not fire at 2026-12-21T15:25:00Z"
-  },
-  {
    "body": "The `asassn` adapter reached its service but has no usable path to a light curve.\n\nReason recorded by the probe: no cone request was accepted (every variant and format in the matrix above), and the vendor client cannot be imported here -- so there is no path to a light curve, only to metadata\n\nA screen over this feed would run, commit and report nothing found -- which is indistinguishable from a quiet sky and is not a result. Read `results/tocsin_altfeeds/probe.json`; the request matrix there records responses and connection errors.",
    "channel": "tocsin_altfeeds",
    "detail": {
@@ -135,17 +91,17 @@
    "title": "ASASSN cannot serve light curves"
   }
  ],
- "alert": false,
+ "alert": true,
  "by_severity": {
-  "candidate": 0,
+  "candidate": 1,
   "health": 0,
   "milestone": 0
  },
- "checked_at_utc": "2026-12-22T00:17:34Z",
+ "checked_at_utc": "2026-12-22T20:33:52Z",
  "frontier": {
   "loom": {
-   "frozen_days": 0.0,
-   "lag_days": 0.653,
+   "frozen_days": 0.845,
+   "lag_days": 1.498,
    "mjd": 61395.359215335935,
    "observed_advance_days": {
     "max_days": 95.434,
@@ -155,18 +111,32 @@
    "source": "screen.json:frontier_mjd"
   },
   "tocsin": {
-   "frozen_days": 0.091,
-   "lag_days": 0.653,
-   "mjd": 61395.35922,
+   "frozen_days": 0.0,
+   "lag_days": 0.554,
+   "mjd": 61396.30312,
    "observed_advance_days": {
     "max_days": 92.373,
-    "median_days": 1.015,
-    "n_advances": 27
+    "median_days": 1.014,
+    "n_advances": 28
    },
    "source": "summary.json:broker_frontier_mjd"
   }
  },
- "n_active": 5,
- "n_new": 0,
- "new": []
+ "n_active": 4,
+ "n_new": 1,
+ "new": [
+  {
+   "body": "The nightly Rubin stellar screen has 3 target(s) at tier `candidate`: repeated achromatic events at a catalogued position, surviving the flare, dipole, mover and glint cuts and the trial-corrected cross-night test.\n\nRead `results/tocsin/assessment.json` and `watchlist.csv`.\n\nBefore believing it: check whether the targets share a sky bin (a deep-drilling field raised the local rate 4-75x and produced two false candidates before), and whether any is a catalogued variable.",
+   "channel": "tocsin",
+   "detail": {
+    "n_candidate": 3,
+    "targets": [
+     "3"
+    ]
+   },
+   "key": "tocsin:candidates:77de68daecd8",
+   "severity": "candidate",
+   "title": "TOCSIN promoted 3 target(s) to candidate"
+  }
+ ]
 }

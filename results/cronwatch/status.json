@@ -1,17 +1,17 @@
 {
- "checked_at_utc": "2026-12-23T14:19:43Z",
+ "checked_at_utc": "2026-12-23T19:56:18Z",
  "gate": {
   "branch": "main",
-  "conclusion": "success",
-  "head_sha": "91722f9ddeb3c3e1672b7e1ea8215844b7af98ff",
-  "run_id": 51346344053,
-  "run_started_at": "2026-12-23T13:40:28Z",
+  "conclusion": "failure",
+  "head_sha": "3554f60c3a565590f241e54dafcdafa08ddfbea8",
+  "run_id": 51391993671,
+  "run_started_at": "2026-12-23T17:16:02Z",
   "run_status": "completed",
-  "run_url": "https://github.com/trimcrae/Seti/actions/runs/51346344053",
-  "status": "GREEN",
+  "run_url": "https://github.com/trimcrae/Seti/actions/runs/51391993671",
+  "status": "RED",
   "workflow": "ci.yml"
  },
- "n_dispatched": 0,
+ "n_dispatched": 1,
  "n_overdue": 1,
  "n_unknown": 0,
  "n_workflows": 13,
@@ -23,7 +23,7 @@
    "crons": [
     "5 17 * * *"
    ],
-   "expected_last_fire_utc": "2026-12-22T17:05:00Z",
+   "expected_last_fire_utc": "2026-12-23T17:05:00Z",
    "grace_hours": 6.0,
    "has_dispatch": true,
    "hours_late": null,
@@ -41,7 +41,7 @@
    "name": "alerts",
    "overdue": false,
    "recovery_wait_hours": 2.0,
-   "status": "OK",
+   "status": "WITHIN_GRACE",
    "workflow": "alerts.yml"
   },
   {
@@ -50,36 +50,25 @@
    "crons": [
     "17 * * * *"
    ],
-   "expected_last_fire_utc": "2026-12-23T14:17:00Z",
+   "expected_last_fire_utc": "2026-12-23T19:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
-   "hours_late": 0.05,
-   "hours_since_last_run": 4.37,
-   "last_scheduled_run_utc": "2026-12-23T09:57:45Z",
+   "hours_late": null,
+   "last_scheduled_run_utc": "2026-12-23T17:16:02Z",
    "last_successful_execution_utc": "2026-12-23T13:40:28Z",
    "latest_execution": {
-    "conclusion": "success",
-    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "event": "schedule",
     "head_branch": "main",
-    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51346344053",
-    "id": 51346344053,
-    "started_at_utc": "2026-12-23T13:40:28Z",
+    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51391993671",
+    "id": 51391993671,
+    "started_at_utc": "2026-12-23T17:16:02Z",
     "status": "completed"
    },
-   "missed_by": "silence",
-   "missed_cadence_hours": 1.0,
-   "missed_cron": "17 * * * *",
-   "missed_fire_utc": "2026-12-23T12:17:00Z",
-   "missed_grace_hours": 2.0,
-   "missed_hours_late": 2.05,
    "name": "ci",
-   "note": "ci has not run on its schedule for 4.37 h (measured from its last run). Its firing at 2026-12-23T12:17:00Z (cron '17 * * * *') is past its own grace of 2.00 h. The fresh slot at 2026-12-23T14:17:00Z cannot erase that miss.",
-   "overdue": true,
-   "recovery_status": "RECOVERED",
+   "overdue": false,
    "recovery_wait_hours": 7.0,
-   "silence_hours": 4.37,
-   "silent_since_utc": "2026-12-23T09:57:45Z",
-   "status": "MISSED",
+   "status": "WITHIN_GRACE",
    "workflow": "ci.yml"
   },
   {
@@ -88,26 +77,25 @@
    "crons": [
     "43 */6 * * *"
    ],
-   "expected_last_fire_utc": "2026-12-23T12:43:00Z",
+   "expected_last_fire_utc": "2026-12-23T18:43:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
    "hours_late": null,
    "last_scheduled_run_utc": "2026-12-23T14:19:09Z",
-   "last_successful_execution_utc": "2026-12-23T06:31:09Z",
+   "last_successful_execution_utc": "2026-12-23T14:19:09Z",
    "latest_execution": {
-    "conclusion": null,
+    "conclusion": "success",
     "event": "schedule",
     "head_branch": "main",
     "html_url": "https://github.com/trimcrae/Seti/actions/runs/51354234485",
     "id": 51354234485,
     "started_at_utc": "2026-12-23T14:19:09Z",
-    "status": "in_progress"
+    "status": "completed"
    },
    "name": "cronwatch",
-   "note": "this sweep is running inside it",
    "overdue": false,
    "recovery_wait_hours": 2.0,
-   "status": "OK",
+   "status": "WITHIN_GRACE",
    "workflow": "cronwatch.yml"
   },
   {
@@ -237,12 +225,12 @@
    "workflow": "sextant-probe.yml"
   },
   {
-   "cadence_hours": 72.0,
+   "cadence_hours": 96.0,
    "cron_matched": "40 18 * * 3,6",
    "crons": [
     "40 18 * * 3,6"
    ],
-   "expected_last_fire_utc": "2026-12-19T18:40:00Z",
+   "expected_last_fire_utc": "2026-12-23T18:40:00Z",
    "grace_hours": 12.0,
    "has_dispatch": true,
    "hours_late": null,
@@ -260,35 +248,50 @@
    "name": "tocsin-altfeeds",
    "overdue": false,
    "recovery_wait_hours": 5.0,
-   "status": "OK",
+   "status": "WITHIN_GRACE",
    "workflow": "tocsin-altfeeds.yml"
   },
   {
    "cadence_hours": 12.0,
-   "cron_matched": "25 3 * * *",
+   "catchup_dispatched_utc": "2026-12-23T19:56:18Z",
+   "cron_matched": "25 15 * * *",
    "crons": [
     "25 15 * * *",
     "25 3 * * *"
    ],
-   "expected_last_fire_utc": "2026-12-23T03:25:00Z",
+   "expected_last_fire_utc": "2026-12-23T15:25:00Z",
    "grace_hours": 3.0,
    "has_dispatch": true,
-   "hours_late": null,
+   "hours_late": 4.52,
+   "hours_since_last_run": 9.39,
    "last_scheduled_run_utc": "2026-12-23T10:32:49Z",
    "last_successful_execution_utc": "2026-12-23T10:32:49Z",
    "latest_execution": {
-    "conclusion": "success",
-    "event": "schedule",
+    "conclusion": null,
+    "event": "workflow_dispatch",
     "head_branch": "main",
-    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51310410616",
-    "id": 51310410616,
-    "started_at_utc": "2026-12-23T10:32:49Z",
-    "status": "completed"
+    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51424623480",
+    "id": 51424623480,
+    "started_at_utc": "2026-12-23T19:56:28Z",
+    "status": "queued"
    },
+   "missed_by": "grace",
+   "missed_cadence_hours": 12.0,
+   "missed_cron": "25 15 * * *",
+   "missed_fire_utc": "2026-12-23T15:25:00Z",
+   "missed_grace_hours": 3.0,
+   "missed_hours_late": 4.52,
    "name": "tocsin-ztf",
-   "overdue": false,
+   "note": "tocsin-ztf should have fired at 2026-12-23T15:25:00Z (cron '25 15 * * *') and its last scheduled run was 2026-12-23T10:32:49Z.  GitHub drops scheduled firings under load; this is that, not a failure -- there is no failed run to retry, which is why the hourly failure sweep cannot see it.",
+   "overdue": true,
+   "recovery_age_hours": 0.0,
+   "recovery_status": "PENDING",
    "recovery_wait_hours": 3.0,
-   "status": "OK",
+   "scheduler_incident_key": "cron:tocsin-ztf.yml:2026-12-23T15:25:00Z",
+   "scheduler_incident_since_utc": "2026-12-23T15:25:00Z",
+   "silence_hours": 9.39,
+   "silent_since_utc": "2026-12-23T10:32:49Z",
+   "status": "MISSED",
    "workflow": "tocsin-ztf.yml"
   },
   {
@@ -301,21 +304,21 @@
    "grace_hours": 6.0,
    "has_dispatch": true,
    "hours_late": null,
-   "last_scheduled_run_utc": "2026-12-22T20:19:56Z",
+   "last_scheduled_run_utc": "2026-12-23T19:53:06Z",
    "last_successful_execution_utc": "2026-12-22T20:19:56Z",
    "latest_execution": {
-    "conclusion": "success",
+    "conclusion": null,
     "event": "schedule",
     "head_branch": "main",
-    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51160146927",
-    "id": 51160146927,
-    "started_at_utc": "2026-12-22T20:19:56Z",
-    "status": "completed"
+    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51423971184",
+    "id": 51423971184,
+    "started_at_utc": "2026-12-23T19:53:06Z",
+    "status": "in_progress"
    },
    "name": "tocsin",
    "overdue": false,
    "recovery_wait_hours": 4.0,
-   "status": "WITHIN_GRACE",
+   "status": "OK",
    "workflow": "tocsin.yml"
   },
   {
@@ -324,25 +327,26 @@
    "crons": [
     "17 * * * *"
    ],
-   "expected_last_fire_utc": "2026-12-23T14:17:00Z",
+   "expected_last_fire_utc": "2026-12-23T19:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
    "hours_late": null,
-   "last_scheduled_run_utc": "2026-12-23T13:39:35Z",
+   "last_scheduled_run_utc": "2026-12-23T19:55:40Z",
    "last_successful_execution_utc": "2026-12-23T13:39:35Z",
    "latest_execution": {
-    "conclusion": "success",
+    "conclusion": null,
     "event": "schedule",
     "head_branch": "main",
-    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51346164343",
-    "id": 51346164343,
-    "started_at_utc": "2026-12-23T13:39:35Z",
-    "status": "completed"
+    "html_url": "https://github.com/trimcrae/Seti/actions/runs/51424467032",
+    "id": 51424467032,
+    "started_at_utc": "2026-12-23T19:55:40Z",
+    "status": "in_progress"
    },
    "name": "watchdog",
+   "note": "this sweep is running inside it",
    "overdue": false,
    "recovery_wait_hours": 2.0,
-   "status": "WITHIN_GRACE",
+   "status": "OK",
    "workflow": "watchdog.yml"
   }
  ]

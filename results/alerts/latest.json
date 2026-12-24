@@ -91,20 +91,17 @@
    "title": "ASASSN cannot serve light curves"
   },
   {
-   "body": "The newest `ci.yml` run on `main` concluded **failure** at commit `3554f60c3a56`.\n\nhttps://github.com/trimcrae/Seti/actions/runs/51391993671\n\nNothing retries this on purpose -- a failing test suite is a result, not a flake -- but nothing was reading it either until now: CI sat red on `main` from 2026-07-31 to 2026-08-22 over a single lint error. Every screen in this repository rests on these tests.",
-   "channel": "cronwatch",
+   "body": "The `ztf` adapter reached its service but has no usable path to a light curve.\n\nReason recorded by the probe: covered-field CSV was not measured; see paths.covered_csv for the response or error; position filter: UNDETERMINED\n\nA screen over this feed would run, commit and report nothing found -- which is indistinguishable from a quiet sky and is not a result. Read `results/tocsin_altfeeds/probe.json`; the request matrix there records responses and connection errors.",
+   "channel": "tocsin_altfeeds",
    "detail": {
-    "branch": "main",
-    "conclusion": "failure",
-    "head_sha": "3554f60c3a565590f241e54dafcdafa08ddfbea8",
-    "run_id": 51391993671,
-    "run_started_at": "2026-12-23T17:16:02Z",
-    "run_url": "https://github.com/trimcrae/Seti/actions/runs/51391993671",
-    "workflow": "ci.yml"
+    "accepted_request": null,
+    "reached": true,
+    "survey": "ztf",
+    "verdict": null
    },
-   "key": "gate:red:3554f60c3a56",
+   "key": "tocsin_altfeeds:feed_unusable:ztf:7b91873a",
    "severity": "health",
-   "title": "CI is failure on main"
+   "title": "ZTF cannot serve light curves"
   }
  ],
  "alert": false,
@@ -113,11 +110,11 @@
   "health": 0,
   "milestone": 0
  },
- "checked_at_utc": "2026-12-23T21:53:40Z",
+ "checked_at_utc": "2026-12-24T20:03:28Z",
  "frontier": {
   "loom": {
-   "frozen_days": 1.9,
-   "lag_days": 2.553,
+   "frozen_days": 2.824,
+   "lag_days": 3.477,
    "mjd": 61395.359215335935,
    "observed_advance_days": {
     "max_days": 95.434,
@@ -127,8 +124,8 @@
    "source": "screen.json:frontier_mjd"
   },
   "tocsin": {
-   "frozen_days": 1.055,
-   "lag_days": 1.609,
+   "frozen_days": 1.979,
+   "lag_days": 2.533,
    "mjd": 61396.30312,
    "observed_advance_days": {
     "max_days": 92.373,

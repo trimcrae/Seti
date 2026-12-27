@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-27T13:57:38Z",
+ "checked_at_utc": "2026-12-27T13:58:34Z",
  "gate": {
   "branch": "main",
   "conclusion": "success",
@@ -12,7 +12,7 @@
   "workflow": "ci.yml"
  },
  "n_dispatched": 1,
- "n_overdue": 2,
+ "n_overdue": 1,
  "n_unknown": 0,
  "n_workflows": 13,
  "ref": "main",
@@ -46,6 +46,7 @@
   },
   {
    "cadence_hours": 1.0,
+   "catchup_dispatched_utc": "2026-12-27T13:58:34Z",
    "cron_matched": "17 * * * *",
    "crons": [
     "17 * * * *"
@@ -53,8 +54,8 @@
    "expected_last_fire_utc": "2026-12-27T13:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
-   "hours_late": 0.68,
-   "hours_since_last_run": 6.73,
+   "hours_late": 0.69,
+   "hours_since_last_run": 6.75,
    "last_scheduled_run_utc": "2026-12-27T07:13:40Z",
    "last_successful_execution_utc": "2026-12-27T07:13:40Z",
    "latest_execution": {
@@ -71,16 +72,16 @@
    "missed_cron": "17 * * * *",
    "missed_fire_utc": "2026-12-27T11:17:00Z",
    "missed_grace_hours": 2.0,
-   "missed_hours_late": 2.68,
+   "missed_hours_late": 2.69,
    "name": "ci",
-   "note": "ci has not run on its schedule for 6.73 h (measured from its last run). Its firing at 2026-12-27T11:17:00Z (cron '17 * * * *') is past its own grace of 2.00 h. The fresh slot at 2026-12-27T13:17:00Z cannot erase that miss.",
+   "note": "ci has not run on its schedule for 6.75 h (measured from its last run). Its firing at 2026-12-27T11:17:00Z (cron '17 * * * *') is past its own grace of 2.00 h. The fresh slot at 2026-12-27T13:17:00Z cannot erase that miss.",
    "overdue": true,
-   "recovery_age_hours": null,
-   "recovery_status": "UNRESOLVED",
+   "recovery_age_hours": 0.0,
+   "recovery_status": "PENDING",
    "recovery_wait_hours": 7.0,
    "scheduler_incident_key": "cron:ci.yml:silent-since:2026-12-27T07:13:40Z",
    "scheduler_incident_since_utc": "2026-12-27T11:17:00Z",
-   "silence_hours": 6.73,
+   "silence_hours": 6.75,
    "silent_since_utc": "2026-12-27T07:13:40Z",
    "status": "MISSED",
    "workflow": "ci.yml"
@@ -96,18 +97,17 @@
    "has_dispatch": true,
    "hours_late": null,
    "last_scheduled_run_utc": "2026-12-27T13:57:06Z",
-   "last_successful_execution_utc": "2026-12-27T08:45:50Z",
+   "last_successful_execution_utc": "2026-12-27T13:57:06Z",
    "latest_execution": {
-    "conclusion": null,
+    "conclusion": "success",
     "event": "schedule",
     "head_branch": "main",
     "html_url": "https://github.com/trimcrae/Seti/actions/runs/52119015803",
     "id": 52119015803,
     "started_at_utc": "2026-12-27T13:57:06Z",
-    "status": "in_progress"
+    "status": "completed"
    },
    "name": "cronwatch",
-   "note": "this sweep is running inside it",
    "overdue": false,
    "recovery_wait_hours": 2.0,
    "status": "OK",
@@ -305,7 +305,6 @@
   },
   {
    "cadence_hours": 1.0,
-   "catchup_dispatched_utc": "2026-12-27T13:57:38Z",
    "cron_matched": "17 * * * *",
    "crons": [
     "17 * * * *"
@@ -313,8 +312,7 @@
    "expected_last_fire_utc": "2026-12-27T13:17:00Z",
    "grace_hours": 2.0,
    "has_dispatch": true,
-   "hours_late": 0.68,
-   "hours_since_last_run": 5.21,
+   "hours_late": null,
    "last_scheduled_run_utc": "2026-12-27T08:45:08Z",
    "last_successful_execution_utc": "2026-12-27T08:45:08Z",
    "latest_execution": {
@@ -324,25 +322,13 @@
     "html_url": "https://github.com/trimcrae/Seti/actions/runs/52119093077",
     "id": 52119093077,
     "started_at_utc": "2026-12-27T13:57:48Z",
-    "status": "queued"
+    "status": "in_progress"
    },
-   "missed_by": "silence",
-   "missed_cadence_hours": 1.0,
-   "missed_cron": "17 * * * *",
-   "missed_fire_utc": "2026-12-27T11:17:00Z",
-   "missed_grace_hours": 2.0,
-   "missed_hours_late": 2.68,
    "name": "watchdog",
-   "note": "watchdog has not run on its schedule for 5.21 h (measured from its last run). Its firing at 2026-12-27T11:17:00Z (cron '17 * * * *') is past its own grace of 2.00 h. The fresh slot at 2026-12-27T13:17:00Z cannot erase that miss.",
-   "overdue": true,
-   "recovery_age_hours": 0.0,
-   "recovery_status": "PENDING",
+   "note": "this sweep is running inside it",
+   "overdue": false,
    "recovery_wait_hours": 2.0,
-   "scheduler_incident_key": "cron:watchdog.yml:silent-since:2026-12-27T08:45:08Z",
-   "scheduler_incident_since_utc": "2026-12-27T11:17:00Z",
-   "silence_hours": 5.21,
-   "silent_since_utc": "2026-12-27T08:45:08Z",
-   "status": "MISSED",
+   "status": "OK",
    "workflow": "watchdog.yml"
   }
  ]
